@@ -32,4 +32,10 @@ class NewsController extends Controller
     return view('news', ['news' => $news]);
 }
 
+public function show($slug)
+{
+    return view('news-show', ['slug' => $slug]);
+}
+
+
 }
