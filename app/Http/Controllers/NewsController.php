@@ -6,9 +6,7 @@ use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
-    public function index()
-    {
-    $news = [
+    const NEWS = [
         [
             'title' => 'Summer Sale on Guitars',
             'excerpt' => 'Up to 30% off electric and acoustic guitars all month long!',
@@ -29,12 +27,31 @@ class NewsController extends Controller
         ],
     ];
 
+    public function index()
+    {
+        $news = self::NEWS;
+    
+
     return view('news', ['news' => $news]);
 }
 
 public function show($slug)
 {
-    return view('news-show', ['slug' => $slug]);
+    $item=null;
+    foreach (self::NEWS as $newsItem)
+    {
+        if ($newsItem['slug'] === $slug)
+        {
+            $item = $newsItem;
+        }
+    }
+    
+    if ($item === null)
+    {
+        abort(404);
+    }
+
+    return view('news-show', ['item' => $item]);
 }
 
 
